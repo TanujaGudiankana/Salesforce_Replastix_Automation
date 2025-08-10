@@ -1,0 +1,18 @@
+# Screenshot Placeholder: Test Execution Results
+
+This file is a placeholder for a screenshot showing the Apex test execution results and coverage.
+
+**Expected Content:**
+- Screenshot of Test Execution page showing test results
+- Test coverage percentage (should be >75%)
+- Individual test method results
+- Pass/fail status for all tests
+
+**File to be added:** 07-test-execution.png
+
+**Instructions for Admin:**
+1. Navigate to Setup > Apex Test Execution
+2. Run all tests or specific test classes
+3. Take screenshot showing test results and coverage
+4. Ensure coverage is above 75%
+5. Save as 07-test-execution.png in this directory

@@ -1,0 +1,28 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app/main/default",
+      "default": true,
+      "package": "RePlastixAutomation",
+      "versionName": "v1.4.0",
+      "versionNumber": "1.4.0.0"
+    }
+  ],
+  "namespace": "",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "58.0",
+  "packageAliases": {
+    "RePlastixAutomation": "0Ho0x0000000000000",
+    "RePlastixAutomation@1.4.0-1": "04t0x0000000000000"
+  },
+  "plugins": {
+    "salesforce-alm": {
+      "packageVersion": "1.4.0"
+    }
+  },
+  "projectName": "RePlastix Innovations Automation",
+  "projectDescription": "Comprehensive Salesforce automation for inventory management, order processing, and workflow management",
+  "projectType": "standard",
+  "gitRemoteUrl": "",
+  "defaultPackage": "RePlastixAutomation"
+}

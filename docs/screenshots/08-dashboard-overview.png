@@ -1,0 +1,18 @@
+# Screenshot Placeholder: Dashboard Overview
+
+This file is a placeholder for a screenshot showing the RePlastix Innovations dashboard with KPIs and sustainability metrics.
+
+**Expected Content:**
+- Screenshot of Salesforce dashboard showing key metrics
+- Inventory levels, order status, replenishment requests
+- Sustainability goals and recycling metrics
+- Visual charts and graphs
+
+**File to be added:** 08-dashboard-overview.png
+
+**Instructions for Admin:**
+1. Navigate to Dashboards in Salesforce
+2. Open or create RePlastix Innovations dashboard
+3. Configure components showing inventory and sustainability metrics
+4. Take screenshot of the complete dashboard
+5. Save as 08-dashboard-overview.png in this directory

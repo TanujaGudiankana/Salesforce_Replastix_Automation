@@ -1,0 +1,48 @@
+{
+  "project": {
+    "name": "RePlastix Innovations Automation",
+    "version": "1.4.0",
+    "description": "Comprehensive Salesforce automation for inventory management",
+    "maintainer": "Development Team"
+  },
+  "salesforce": {
+    "apiVersion": "58.0",
+    "loginUrl": "https://login.salesforce.com",
+    "orgAlias": "replastix-dev"
+  },
+  "automation": {
+    "stockThreshold": {
+      "enabled": true,
+      "checkInterval": "daily",
+      "notificationDelay": "1 hour"
+    },
+    "replenishment": {
+      "enabled": true,
+      "approvalRequired": true,
+      "autoApprovalThreshold": 1000
+    },
+    "emailNotifications": {
+      "enabled": true,
+      "templates": {
+        "lowStock": "Low_Stock_Alert_Template",
+        "replenishment": "Replenishment_Request_Template",
+        "approval": "Approval_Status_Template"
+      }
+    }
+  },
+  "profiles": {
+    "warehouseManager": {
+      "name": "Warehouse Manager",
+      "permissions": ["Product2", "Order", "Task"]
+    },
+    "productOwner": {
+      "name": "Product Owner",
+      "permissions": ["Product2", "Task"]
+    }
+  },
+  "deployment": {
+    "testCoverage": 75,
+    "runTests": true,
+    "validateOnly": false
+  }
+}

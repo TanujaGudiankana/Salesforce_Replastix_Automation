@@ -1,0 +1,16 @@
+# Screenshot Placeholder: Role Hierarchy Setup
+
+This file is a placeholder for a screenshot showing the Salesforce Role Hierarchy configuration.
+
+**Expected Content:**
+- Screenshot of Setup > Users > Roles
+- Role hierarchy showing CEO, Operations Manager, Warehouse Manager, Product Owner
+- Role assignments and reporting structure
+
+**File to be added:** 03-role-hierarchy.png
+
+**Instructions for Admin:**
+1. Navigate to Setup > Users > Roles
+2. Take screenshot showing the role hierarchy tree
+3. Ensure all four roles are visible
+4. Save as 03-role-hierarchy.png in this directory

@@ -1,0 +1,17 @@
+# Screenshot Placeholder: Stock Threshold Flow Setup
+
+This file is a placeholder for a screenshot showing the Stock Threshold Flow configuration in Flow Builder.
+
+**Expected Content:**
+- Screenshot of Flow Builder showing Stock Threshold Flow
+- Flow elements: Start, Decision, Create Task, End
+- Flow logic and connections between elements
+
+**File to be added:** 04-stock-threshold-flow.png
+
+**Instructions for Admin:**
+1. Navigate to Setup > Flows
+2. Open Stock Threshold Flow
+3. Take screenshot showing the complete flow design
+4. Ensure all flow elements are visible
+5. Save as 04-stock-threshold-flow.png in this directory

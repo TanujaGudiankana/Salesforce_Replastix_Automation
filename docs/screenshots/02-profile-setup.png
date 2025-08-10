@@ -1,0 +1,16 @@
+# Screenshot Placeholder: Profile Setup
+
+This file is a placeholder for a screenshot showing the Salesforce Profile configuration.
+
+**Expected Content:**
+- Screenshot of Profile settings for Warehouse Manager
+- Object and field permissions configuration
+- User permissions and access levels
+
+**File to be added:** 02-profile-setup.png
+
+**Instructions for Admin:**
+1. Navigate to Setup > Profiles
+2. Select Warehouse Manager profile
+3. Take screenshot showing object permissions
+4. Save as 02-profile-setup.png in this directory

@@ -1,0 +1,212 @@
+{
+  "ApiVersion": 58,
+  "Flow": {
+    "ActionCall": [
+      {
+        "Name": "Create_Task",
+        "Label": "Create Task",
+        "LocationX": 50,
+        "LocationY": 0,
+        "Connector": {
+          "TargetReference": "Decision_Stock_Check"
+        },
+        "InputAssignments": [
+          {
+            "AssignToReference": "Task_Subject",
+            "Value": {
+              "StringValue": "Low Stock Alert - {!Product2.Name}"
+            }
+          },
+          {
+            "AssignToReference": "Task_WhatId",
+            "Value": {
+              "ElementReference": "Product2.Id"
+            }
+          },
+          {
+            "AssignToReference": "Task_Status",
+            "Value": {
+              "StringValue": "Open"
+            }
+          },
+          {
+            "AssignToReference": "Task_Priority",
+            "Value": {
+              "StringValue": "High"
+            }
+          },
+          {
+            "AssignToReference": "Task_Type",
+            "Value": {
+              "StringValue": "Stock Alert"
+            }
+          },
+          {
+            "AssignToReference": "Task_Description",
+            "Value": {
+              "StringValue": "Product stock level ({!Product2.Stock_Level__c}) is below threshold ({!Product2.Stock_Threshold__c})"
+            }
+          },
+          {
+            "AssignToReference": "Task_OwnerId",
+            "Value": {
+              "ElementReference": "Product2.Product_Owner__c"
+            }
+          }
+        ],
+        "StoreOutputAutomatically": true
+      }
+    ],
+    "Assignment": [],
+    "Choice": [],
+    "Constant": [],
+    "Decision": [
+      {
+        "Name": "Decision_Stock_Check",
+        "Label": "Is Stock Below Threshold?",
+        "LocationX": 50,
+        "LocationY": 0,
+        "Connector": {
+          "TargetReference": "Create_Task"
+        },
+        "DefaultConnector": {
+          "TargetReference": "End_Flow"
+        },
+        "DefaultConnectorLabel": "No",
+        "Rules": [
+          {
+            "ConditionLogic": "and",
+            "Conditions": [
+              {
+                "LeftValueReference": "Product2.Stock_Level__c",
+                "Operator": "LessThanOrEqualTo",
+                "RightValue": {
+                  "ElementReference": "Product2.Stock_Threshold__c"
+                }
+              }
+            ],
+            "Connector": {
+              "TargetReference": "Create_Task"
+            },
+            "Label": "Stock Below Threshold"
+          }
+        ]
+      }
+    ],
+    "DynamicChoiceSet": [],
+    "End": [
+      {
+        "Name": "End_Flow",
+        "Label": "End",
+        "LocationX": 50,
+        "LocationY": 0
+      }
+    ],
+    "Formula": [],
+    "GetRecords": [],
+    "Loop": [],
+    "Navigate": [],
+    "Pause": [],
+    "RecordCreate": [
+      {
+        "Name": "Create_Task",
+        "Label": "Create Task",
+        "LocationX": 50,
+        "LocationY": 0,
+        "Connector": {
+          "TargetReference": "End_Flow"
+        },
+        "InputAssignments": [
+          {
+            "AssignToReference": "Task_Subject",
+            "Value": {
+              "StringValue": "Low Stock Alert - {!Product2.Name}"
+            }
+          },
+          {
+            "AssignToReference": "Task_WhatId",
+            "Value": {
+              "ElementReference": "Product2.Id"
+            }
+          },
+          {
+            "AssignToReference": "Task_Status",
+            "Value": {
+              "StringValue": "Open"
+            }
+          },
+          {
+            "AssignToReference": "Task_Priority",
+            "Value": {
+              "StringValue": "High"
+            }
+          },
+          {
+            "AssignToReference": "Task_Type",
+            "Value": {
+              "StringValue": "Stock Alert"
+            }
+          },
+          {
+            "AssignToReference": "Task_Description",
+            "Value": {
+              "StringValue": "Product stock level ({!Product2.Stock_Level__c}) is below threshold ({!Product2.Stock_Threshold__c})"
+            }
+          },
+          {
+            "AssignToReference": "Task_OwnerId",
+            "Value": {
+              "ElementReference": "Product2.Product_Owner__c"
+            }
+          }
+        ],
+        "StoreOutputAutomatically": true
+      }
+    ],
+    "RecordDelete": [],
+    "RecordLookup": [],
+    "RecordUpdate": [],
+    "RunFlow": [],
+    "Schedule": [],
+    "Screen": [],
+    "Start": [
+      {
+        "Name": "Start_Flow",
+        "Label": "Start",
+        "LocationX": 50,
+        "LocationY": 0,
+        "Connector": {
+          "TargetReference": "Decision_Stock_Check"
+        },
+        "Object": "Product2",
+        "RecordTriggerType": "Update",
+        "Schedule": {},
+        "TriggerType": "CustomEvent"
+      }
+    ],
+    "Subflow": [],
+    "Switch": [],
+    "Type": "RecordTriggeredFlow",
+    "Variables": [],
+    "X": 0,
+    "Y": 0
+  },
+  "FullName": "Stock_Threshold_Flow",
+  "Label": "Stock Threshold Flow",
+  "ProcessMetadataValues": [
+    {
+      "Name": "BuilderType",
+      "Value": {
+        "StringValue": "LightningFlowBuilder"
+      }
+    },
+    {
+      "Name": "TemplateInfo",
+      "Value": {
+        "StringValue": "RecordTriggeredFlow"
+      }
+    }
+  ],
+  "Status": "Active",
+  "TriggerType": "CustomEvent"
+}

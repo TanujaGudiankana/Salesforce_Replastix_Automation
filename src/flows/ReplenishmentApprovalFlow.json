@@ -1,0 +1,212 @@
+{
+  "ApiVersion": 58,
+  "Flow": {
+    "ActionCall": [
+      {
+        "Name": "Send_Approval_Email",
+        "Label": "Send Approval Email",
+        "LocationX": 50,
+        "LocationY": 0,
+        "Connector": {
+          "TargetReference": "Decision_Approval_Status"
+        },
+        "InputAssignments": [
+          {
+            "AssignToReference": "Email_To",
+            "Value": {
+              "ElementReference": "Replenishment_Request__c.Approver__c"
+            }
+          },
+          {
+            "AssignToReference": "Email_Subject",
+            "Value": {
+              "StringValue": "Replenishment Request Approval Required - {!Replenishment_Request__c.Product__r.Name}"
+            }
+          },
+          {
+            "AssignToReference": "Email_Body",
+            "Value": {
+              "StringValue": "A replenishment request requires your approval. Product: {!Replenishment_Request__c.Product__r.Name}, Quantity: {!Replenishment_Request__c.Quantity__c}, Requested By: {!Replenishment_Request__c.Requested_By__c}"
+            }
+          }
+        ],
+        "StoreOutputAutomatically": true
+      },
+      {
+        "Name": "Update_Order_Status",
+        "Label": "Update Order Status",
+        "LocationX": 50,
+        "LocationY": 0,
+        "Connector": {
+          "TargetReference": "End_Flow"
+        },
+        "InputAssignments": [
+          {
+            "AssignToReference": "Order_Status",
+            "Value": {
+              "StringValue": "Pending Replenishment"
+            }
+          },
+          {
+            "AssignToReference": "Replenishment_Status",
+            "Value": {
+              "StringValue": "Approved"
+            }
+          }
+        ],
+        "StoreOutputAutomatically": true
+      },
+      {
+        "Name": "Send_Rejection_Email",
+        "Label": "Send Rejection Email",
+        "LocationX": 50,
+        "LocationY": 0,
+        "Connector": {
+          "TargetReference": "End_Flow"
+        },
+        "InputAssignments": [
+          {
+            "AssignToReference": "Email_To",
+            "Value": {
+              "ElementReference": "Replenishment_Request__c.Requested_By__c"
+            }
+          },
+          {
+            "AssignToReference": "Email_Subject",
+            "Value": {
+              "StringValue": "Replenishment Request Rejected - {!Replenishment_Request__c.Product__r.Name}"
+            }
+          },
+          {
+            "AssignToReference": "Email_Body",
+            "Value": {
+              "StringValue": "Your replenishment request has been rejected. Product: {!Replenishment_Request__c.Product__r.Name}, Quantity: {!Replenishment_Request__c.Quantity__c}, Reason: {!Replenishment_Request__c.Rejection_Reason__c}"
+            }
+          }
+        ],
+        "StoreOutputAutomatically": true
+      }
+    ],
+    "Assignment": [],
+    "Choice": [],
+    "Constant": [],
+    "Decision": [
+      {
+        "Name": "Decision_Approval_Status",
+        "Label": "Approval Status",
+        "LocationX": 50,
+        "LocationY": 0,
+        "Connector": {
+          "TargetReference": "Update_Order_Status"
+        },
+        "DefaultConnector": {
+          "TargetReference": "Send_Rejection_Email"
+        },
+        "DefaultConnectorLabel": "Rejected",
+        "Rules": [
+          {
+            "ConditionLogic": "and",
+            "Conditions": [
+              {
+                "LeftValueReference": "Replenishment_Request__c.Approval_Status__c",
+                "Operator": "EqualTo",
+                "RightValue": {
+                  "StringValue": "Approved"
+                }
+              }
+            ],
+            "Connector": {
+              "TargetReference": "Update_Order_Status"
+            },
+            "Label": "Approved"
+          }
+        ]
+      }
+    ],
+    "DynamicChoiceSet": [],
+    "End": [
+      {
+        "Name": "End_Flow",
+        "Label": "End",
+        "LocationX": 50,
+        "LocationY": 0
+      }
+    ],
+    "Formula": [],
+    "GetRecords": [],
+    "Loop": [],
+    "Navigate": [],
+    "Pause": [],
+    "RecordCreate": [],
+    "RecordDelete": [],
+    "RecordLookup": [],
+    "RecordUpdate": [
+      {
+        "Name": "Update_Order_Status",
+        "Label": "Update Order Status",
+        "LocationX": 50,
+        "LocationY": 0,
+        "Connector": {
+          "TargetReference": "End_Flow"
+        },
+        "InputAssignments": [
+          {
+            "AssignToReference": "Order.Status",
+            "Value": {
+              "StringValue": "Pending Replenishment"
+            }
+          },
+          {
+            "AssignToReference": "Order.Replenishment_Status__c",
+            "Value": {
+              "StringValue": "Approved"
+            }
+          }
+        ],
+        "StoreOutputAutomatically": true
+      }
+    ],
+    "RunFlow": [],
+    "Schedule": [],
+    "Screen": [],
+    "Start": [
+      {
+        "Name": "Start_Flow",
+        "Label": "Start",
+        "LocationX": 50,
+        "LocationY": 0,
+        "Connector": {
+          "TargetReference": "Decision_Approval_Status"
+        },
+        "Object": "Replenishment_Request__c",
+        "RecordTriggerType": "Update",
+        "Schedule": {},
+        "TriggerType": "CustomEvent"
+      }
+    ],
+    "Subflow": [],
+    "Switch": [],
+    "Type": "RecordTriggeredFlow",
+    "Variables": [],
+    "X": 0,
+    "Y": 0
+  },
+  "FullName": "Replenishment_Approval_Flow",
+  "Label": "Replenishment Approval Flow",
+  "ProcessMetadataValues": [
+    {
+      "Name": "BuilderType",
+      "Value": {
+        "StringValue": "LightningFlowBuilder"
+      }
+    },
+    {
+      "Name": "TemplateInfo",
+      "Value": {
+        "StringValue": "RecordTriggeredFlow"
+      }
+    }
+  ],
+  "Status": "Active",
+  "TriggerType": "CustomEvent"
+}

@@ -1,0 +1,17 @@
+# Screenshot Placeholder: Replenishment Approval Flow Setup
+
+This file is a placeholder for a screenshot showing the Replenishment Approval Flow configuration in Flow Builder.
+
+**Expected Content:**
+- Screenshot of Flow Builder showing Replenishment Approval Flow
+- Flow elements: Start, Decision, Email Actions, Update Records, End
+- Approval logic and email notification setup
+
+**File to be added:** 05-replenishment-approval-flow.png
+
+**Instructions for Admin:**
+1. Navigate to Setup > Flows
+2. Open Replenishment Approval Flow
+3. Take screenshot showing the complete flow design
+4. Ensure all flow elements and approval logic are visible
+5. Save as 05-replenishment-approval-flow.png in this directory

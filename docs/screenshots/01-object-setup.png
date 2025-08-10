@@ -1,0 +1,15 @@
+# Screenshot Placeholder: Object Setup
+
+This file is a placeholder for a screenshot showing the Salesforce Object Manager setup.
+
+**Expected Content:**
+- Screenshot of Object Manager showing Product2, Order, and Task objects
+- Custom fields configuration for each object
+- Field types and properties
+
+**File to be added:** 01-object-setup.png
+
+**Instructions for Admin:**
+1. Navigate to Setup > Object Manager
+2. Take screenshot showing the three main objects
+3. Save as 01-object-setup.png in this directory

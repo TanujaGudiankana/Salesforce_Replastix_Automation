@@ -1,0 +1,18 @@
+# Screenshot Placeholder: Apex Deployment in Developer Console
+
+This file is a placeholder for a screenshot showing the Apex code deployment process in Salesforce Developer Console.
+
+**Expected Content:**
+- Screenshot of Developer Console showing Apex class deployment
+- Deployment status and results
+- Compilation success messages
+
+**File to be added:** 06-apex-deployment.png
+
+**Instructions for Admin:**
+1. Open Developer Console
+2. Navigate to File > Open
+3. Select an Apex class (e.g., InventoryTriggerHandler)
+4. Click Deploy button
+5. Take screenshot showing successful deployment
+6. Save as 06-apex-deployment.png in this directory

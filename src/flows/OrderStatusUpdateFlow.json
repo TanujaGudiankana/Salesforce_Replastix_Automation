@@ -1,0 +1,249 @@
+{
+  "ApiVersion": 58,
+  "Flow": {
+    "ActionCall": [
+      {
+        "Name": "Create_Replenishment_Request",
+        "Label": "Create Replenishment Request",
+        "LocationX": 50,
+        "LocationY": 0,
+        "Connector": {
+          "TargetReference": "Update_Order_Fields"
+        },
+        "InputAssignments": [
+          {
+            "AssignToReference": "Replenishment_Request__c.Product__c",
+            "Value": {
+              "ElementReference": "Order.Product__c"
+            }
+          },
+          {
+            "AssignToReference": "Replenishment_Request__c.Quantity__c",
+            "Value": {
+              "ElementReference": "Order.Quantity"
+            }
+          },
+          {
+            "AssignToReference": "Replenishment_Request__c.Requested_By__c",
+            "Value": {
+              "ElementReference": "Order.CreatedById"
+            }
+          },
+          {
+            "AssignToReference": "Replenishment_Request__c.Status__c",
+            "Value": {
+              "StringValue": "Pending Approval"
+            }
+          },
+          {
+            "AssignToReference": "Replenishment_Request__c.Order__c",
+            "Value": {
+              "ElementReference": "Order.Id"
+            }
+          }
+        ],
+        "StoreOutputAutomatically": true
+      },
+      {
+        "Name": "Send_Low_Stock_Notification",
+        "Label": "Send Low Stock Notification",
+        "LocationX": 50,
+        "LocationY": 0,
+        "Connector": {
+          "TargetReference": "End_Flow"
+        },
+        "InputAssignments": [
+          {
+            "AssignToReference": "Email_To",
+            "Value": {
+              "StringValue": "warehouse@replastix.com"
+            }
+          },
+          {
+            "AssignToReference": "Email_Subject",
+            "Value": {
+              "StringValue": "Low Stock Alert - Order {!Order.OrderNumber} Affected"
+            }
+          },
+          {
+            "AssignToReference": "Email_Body",
+            "Value": {
+              "StringValue": "Order {!Order.OrderNumber} has been affected by low stock. Product: {!Order.Product__r.Name}, Current Stock: {!Order.Product__r.Stock_Level__c}, Threshold: {!Order.Product__r.Stock_Threshold__c}. A replenishment request has been created."
+            }
+          }
+        ],
+        "StoreOutputAutomatically": true
+      }
+    ],
+    "Assignment": [],
+    "Choice": [],
+    "Constant": [],
+    "Decision": [
+      {
+        "Name": "Decision_Low_Stock_Check",
+        "Label": "Is Stock Low?",
+        "LocationX": 50,
+        "LocationY": 0,
+        "Connector": {
+          "TargetReference": "Create_Replenishment_Request"
+        },
+        "DefaultConnector": {
+          "TargetReference": "End_Flow"
+        },
+        "DefaultConnectorLabel": "No",
+        "Rules": [
+          {
+            "ConditionLogic": "and",
+            "Conditions": [
+              {
+                "LeftValueReference": "Order.Product__r.Stock_Level__c",
+                "Operator": "LessThanOrEqualTo",
+                "RightValue": {
+                  "ElementReference": "Order.Product__r.Stock_Threshold__c"
+                }
+              }
+            ],
+            "Connector": {
+              "TargetReference": "Create_Replenishment_Request"
+            },
+            "Label": "Stock Below Threshold"
+          }
+        ]
+      }
+    ],
+    "DynamicChoiceSet": [],
+    "End": [
+      {
+        "Name": "End_Flow",
+        "Label": "End",
+        "LocationX": 50,
+        "LocationY": 0
+      }
+    ],
+    "Formula": [],
+    "GetRecords": [],
+    "Loop": [],
+    "Navigate": [],
+    "Pause": [],
+    "RecordCreate": [
+      {
+        "Name": "Create_Replenishment_Request",
+        "Label": "Create Replenishment Request",
+        "LocationX": 50,
+        "LocationY": 0,
+        "Connector": {
+          "TargetReference": "Update_Order_Fields"
+        },
+        "InputAssignments": [
+          {
+            "AssignToReference": "Replenishment_Request__c.Product__c",
+            "Value": {
+              "ElementReference": "Order.Product__c"
+            }
+          },
+          {
+            "AssignToReference": "Replenishment_Request__c.Quantity__c",
+            "Value": {
+              "ElementReference": "Order.Quantity"
+            }
+          },
+          {
+            "AssignToReference": "Replenishment_Request__c.Requested_By__c",
+            "Value": {
+              "ElementReference": "Order.CreatedById"
+            }
+          },
+          {
+            "AssignToReference": "Replenishment_Request__c.Status__c",
+            "Value": {
+              "StringValue": "Pending Approval"
+            }
+          },
+          {
+            "AssignToReference": "Replenishment_Request__c.Order__c",
+            "Value": {
+              "ElementReference": "Order.Id"
+            }
+          }
+        ],
+        "StoreOutputAutomatically": true
+      }
+    ],
+    "RecordDelete": [],
+    "RecordLookup": [],
+    "RecordUpdate": [
+      {
+        "Name": "Update_Order_Fields",
+        "Label": "Update Order Fields",
+        "LocationX": 50,
+        "LocationY": 0,
+        "Connector": {
+          "TargetReference": "Send_Low_Stock_Notification"
+        },
+        "InputAssignments": [
+          {
+            "AssignToReference": "Order.Low_Stock_Alert__c",
+            "Value": {
+              "BooleanValue": true
+            }
+          },
+          {
+            "AssignToReference": "Order.Replenishment_Status__c",
+            "Value": {
+              "StringValue": "Pending"
+            }
+          },
+          {
+            "AssignToReference": "Order.Replenishment_Request_Date__c",
+            "Value": {
+              "DateTimeValue": "NOW()"
+            }
+          }
+        ],
+        "StoreOutputAutomatically": true
+      }
+    ],
+    "RunFlow": [],
+    "Schedule": [],
+    "Screen": [],
+    "Start": [
+      {
+        "Name": "Start_Flow",
+        "Label": "Start",
+        "LocationX": 50,
+        "LocationY": 0,
+        "Connector": {
+          "TargetReference": "Decision_Low_Stock_Check"
+        },
+        "Object": "Order",
+        "RecordTriggerType": "After Insert",
+        "Schedule": {},
+        "TriggerType": "CustomEvent"
+      }
+    ],
+    "Subflow": [],
+    "Switch": [],
+    "Type": "RecordTriggeredFlow",
+    "Variables": [],
+    "X": 0,
+    "Y": 0
+  },
+  "FullName": "Order_Status_Update_Flow",
+  "Label": "Order Status Update Flow",
+  "ProcessMetadataValues": [
+    {
+      "Name": "BuilderType",
+      "Value": {
+        "StringValue": "LightningFlowBuilder"
+      }
+    },
+    {
+      "Name": "TemplateInfo",
+      "Value": {
+        "StringValue": "RecordTriggeredFlow"
+      }
+    }
+  ],
+  "Status": "Active",
+  "TriggerType": "CustomEvent"
+}
